@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ee_power_bridge:block/power_bridge_diamond",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ee_power_bridge:block/power_bridge_diamond",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ee_power_bridge:block/power_bridge_diamond",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ee_power_bridge:block/power_bridge_diamond",
+      "y": 270
+    }
+  }
+}

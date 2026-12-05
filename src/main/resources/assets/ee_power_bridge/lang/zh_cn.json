@@ -1,0 +1,18 @@
+{
+  "itemGroup.ee_power_bridge": "Create 电能转化",
+  "block.ee_power_bridge.power_bridge": "电力转化机",
+  "tooltip.ee_power_bridge.power_bridge": "单方块 · 七级 · FE ⇄ EE",
+  "tooltip.ee_power_bridge.power_bridge.1": "正面：右击打开面板；背面：FE 接口",
+  "tooltip.ee_power_bridge.power_bridge.2": "左面正极、右面负极，接 Electro Energetics 导线",
+  "message.ee_power_bridge.mode_source": "输出方式：FE → EE（向电网馈电）",
+  "message.ee_power_bridge.mode_load": "输出方式：EE → FE（从电网取电）",
+  "block.ee_power_bridge.power_bridge_copper": "电力转化机（铜）",
+  "block.ee_power_bridge.power_bridge_iron": "电力转化机（铁）",
+  "block.ee_power_bridge.power_bridge_gold": "电力转化机（金）",
+  "block.ee_power_bridge.power_bridge_emerald": "电力转化机（绿宝石）",
+  "block.ee_power_bridge.power_bridge_diamond": "电力转化机（钻石）",
+  "block.ee_power_bridge.power_bridge_netherite": "电力转化机（下界合金）",
+  "block.ee_power_bridge.power_bridge_nether_star": "电力转化机（下界之星）",
+  "tooltip.ee_power_bridge.node_positive": "正极接线端",
+  "tooltip.ee_power_bridge.node_negative": "负极接线端"
+}

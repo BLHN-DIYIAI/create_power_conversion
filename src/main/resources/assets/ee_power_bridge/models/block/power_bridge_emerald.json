@@ -1,0 +1,46 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "front": "ee_power_bridge:block/power_bridge_front_emerald",
+    "back": "ee_power_bridge:block/power_bridge_fe",
+    "left": "ee_power_bridge:block/power_bridge_positive",
+    "right": "ee_power_bridge:block/power_bridge_negative",
+    "top": "ee_power_bridge:block/power_bridge_top",
+    "bottom": "ee_power_bridge:block/power_bridge_bottom",
+    "particle": "ee_power_bridge:block/power_bridge_front_emerald"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#left"
+        },
+        "west": {
+          "texture": "#right"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
+}

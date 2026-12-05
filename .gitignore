@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+build-log/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Dev run dirs
+run/
+runs/
+run-data/
+logs/
+crash-reports/
+.mcstudio/
+
+# Third-party dependency jars (do NOT redistribute)
+libs/*.jar
+libs-natives/*.jar
+.maven-local/
+
+# Local artifacts
+build/libs-old/
+*.bak

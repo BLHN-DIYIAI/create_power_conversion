@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "ee_power_bridge:power_bridge_copper",
+    "ee_power_bridge:power_bridge_iron",
+    "ee_power_bridge:power_bridge_gold",
+    "ee_power_bridge:power_bridge_emerald",
+    "ee_power_bridge:power_bridge_diamond",
+    "ee_power_bridge:power_bridge_netherite",
+    "ee_power_bridge:power_bridge_nether_star"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "itemGroup.ee_power_bridge": "Create 电能转化",
+  "block.ee_power_bridge.power_bridge": "Power Bridge",
+  "tooltip.ee_power_bridge.power_bridge": "Single block, 7 tiers, FE <-> EE",
+  "tooltip.ee_power_bridge.power_bridge.1": "Front: panel; Back: FE port",
+  "tooltip.ee_power_bridge.power_bridge.2": "Left: positive, Right: negative (EE wires)",
+  "message.ee_power_bridge.mode_source": "Mode: FE -> EE (feeding grid)",
+  "message.ee_power_bridge.mode_load": "Mode: EE -> FE (drawing from grid)",
+  "block.ee_power_bridge.power_bridge_copper": "Power Bridge (Copper)",
+  "block.ee_power_bridge.power_bridge_iron": "Power Bridge (Iron)",
+  "block.ee_power_bridge.power_bridge_gold": "Power Bridge (Gold)",
+  "block.ee_power_bridge.power_bridge_emerald": "Power Bridge (Emerald)",
+  "block.ee_power_bridge.power_bridge_diamond": "Power Bridge (Diamond)",
+  "block.ee_power_bridge.power_bridge_netherite": "Power Bridge (Netherite)",
+  "block.ee_power_bridge.power_bridge_nether_star": "Power Bridge (Nether_Star)",
+  "tooltip.ee_power_bridge.node_positive": "Positive terminal",
+  "tooltip.ee_power_bridge.node_negative": "Negative terminal"
+}

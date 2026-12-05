@@ -1,0 +1,75 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.neoforged.moddev' version '1.0.23'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = 'create_power_conversion' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = "${neo_version}"
+    runs {
+        client {
+            client()
+            // 可选：本地已解包的 LWJGL 原生库目录（没有就跳过，Gradle 会自己拉）
+            def lwjglNatives = System.getenv('LWJGL_NATIVES_DIR')
+            if (lwjglNatives != null) {
+                jvmArgument "-Dorg.lwjgl.librarypath=${lwjglNatives}"
+            }
+        }
+        server { server() }
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
+        }
+    }
+    mods {
+        "ee_power_bridge" { sourceSet sourceSets.main }
+    }
+}
+
+repositories {
+    maven { url = 'https://bmclapi2.bangbang93.com/maven/' }
+    maven { url = 'https://maven.aliyun.com/repository/public/' }
+    mavenCentral()
+}
+
+// Create 6.0.10 / Electro Energetics 1.1.4 直接从生产服务器上取的同版本 jar，
+// 保证编译期 API 与服务器运行时完全一致（离线可构建，不依赖第三方 maven）。
+dependencies {
+    // LWJGL 3 的原生库要从 classpath 里的 natives jar 里解出来，
+    // moddev 的开发运行没有自动带上，缺了就会 UnsatisfiedLinkError: lwjgl.dll
+    runtimeOnly fileTree(dir: 'libs-natives', include: ['*-3.3.3-natives-windows.jar'])
+    // 正统写法：用 maven 坐标带 classifier，moddev 才会把它们放进 run 的 classpath
+    runtimeOnly "org.lwjgl:lwjgl:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-glfw:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-opengl:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-stb:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-jemalloc:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-openal:3.3.3:natives-windows"
+    runtimeOnly "org.lwjgl:lwjgl-freetype:3.3.3:natives-windows"
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    runtimeOnly fileTree(dir: 'libs', include: ['create-*.jar', 'electroenergetics-*.jar', 'flywheel-*.jar', 'ponder-*.jar', 'Registrate-*.jar', 'Jade-*.jar'])
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: '[1.21.1,1.99)',
+            neo_version: neo_version, neo_version_range: '[21.1.233,)',
+            loader_version_range: '[21.1,)',
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
+            mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
